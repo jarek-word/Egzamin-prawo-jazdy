@@ -29,8 +29,14 @@ footer{background:var(--ink);color:#ccc;text-align:center;padding:30px 5%;font-s
 .pay input{width:auto}.tag{background:#2a9d8f;color:#fff;font-size:.75rem;padding:2px 6px;border-radius:4px}
 .sum{background:var(--bg);padding:14px;border-radius:8px;margin-top:16px}.sum .tot{font-size:1.5rem;font-weight:700;color:var(--accent)}
 .box button.go{width:100%;margin-top:16px;border:0;cursor:pointer;font-size:1rem}.err{color:#c00;font-size:.85rem}
+.cardnote{background:#e8f4f2;border-left:4px solid #2a9d8f;padding:8px 12px;margin-top:10px;font-size:.85rem;border-radius:4px}.cardnote a,.pay a{color:var(--blue);font-weight:600}
+.addr{background:#f0f2f5;border:1px dashed #888;border-radius:8px;padding:12px;word-break:break-all;font-family:monospace;margin:8px 0}
+.amount{font-size:1.8rem;font-weight:700;color:var(--accent)}
+.gauge{height:18px;background:#e1e5ea;border-radius:9px;overflow:hidden;margin:14px 0 6px}.gauge div{height:100%;width:0;background:linear-gradient(90deg,#2a9d8f,#1d4e89);transition:width .8s}
+.copy{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;padding:6px 12px;cursor:pointer}
+details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8px #0001}summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:1.1rem}
 </style></head><body>
-<header><strong>J. Zochowski · Prawo jazdy</strong><nav><a href='#accueil'>Accueil</a><a href='#apropos'>À propos</a><a href='#pdf'>Les PDF</a></nav></header>
+<header><strong>J. Zochowski · Prawo jazdy</strong><nav><a href='#accueil'>Accueil</a><a href='#apropos'>À propos</a><a href='#pdf'>Les PDF</a><a href='#faq'>FAQ</a></nav></header>
 <div class='note'>Maquette – contenu fictif, à ne pas publier tel quel.</div>
 
 <div id='accueil' class='hero'>
@@ -66,8 +72,24 @@ footer{background:var(--ink);color:#ccc;text-align:center;padding:30px 5%;font-s
 <div class='card'><h3>Pack Communauté</h3><div class='price'>900 zł</div><p>Accès 2 mois</p><ul><li>Tout le pack Essentiel, avec la mise à jour du mois suivant</li><li>Accès à mon groupe de candidats ayant réussi et de candidats en attente d'examen, comme vous</li></ul><a class='btn p' href='#' data-pack='2'>S'abonner</a></div>
 <div class='card'><h3>Pack Coaching</h3><div class='price'>1300 zł</div><p>Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Une conférence vidéo avec moi</li></ul><a class='btn p' href='#' data-pack='3'>S'abonner</a></div>
 <div class='card' style='border:3px solid var(--accent)'><h3>Pack Urgence</h3><div class='price'>1700 zł</div><p>Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Appel urgent et prise en charge immédiate</li><li>Pour ceux qui découvrent le site et passent l'examen demain, voire dans 1 h</li></ul><a class='btn p' href='#' data-pack='4'>S'abonner en urgence</a></div></div>
+<div class='cardnote'>💳 Paiement par virement ou crypto (USDC, jusqu'à -20 %). Pas de crypto ? Vous pouvez aussi payer par carte : <a href='#faq' onclick='goFaq(event)'>voir comment faire</a>.</div>
 <h3 style='margin-top:40px'>Structure d'un PDF</h3>
 <ul><li>Les nouveautés du mois</li><li>Questions par thème (priorités, panneaux, sécurité)</li><li>Explications simples</li><li>Mini-test d'autoévaluation</li></ul></section>
+
+<section id='faq'><h2>Questions fréquentes</h2>
+<details id='card'><summary>Comment payer par carte ?</summary>
+<p>Le paiement se fait en USDC (un « dollar numérique »). Vous pouvez acheter des USDC avec votre carte bancaire, puis les envoyer à l'adresse indiquée :</p>
+<ol>
+<li>Choisissez votre pack, remplissez le formulaire et sélectionnez <strong>Crypto</strong>. Une adresse de dépôt et le montant exact en USDC s'affichent.</li>
+<li>Créez un compte (ou ouvrez votre application) sur une plateforme qui vend des USDC par carte bancaire. Une vérification d'identité est souvent demandée : faites-la à l'avance.</li>
+<li>Achetez des USDC avec votre carte, pour un montant légèrement supérieur à celui demandé afin de couvrir les frais de la plateforme.</li>
+<li>Dans la plateforme, choisissez <strong>Envoyer / Retirer</strong> puis <strong>USDC</strong>.</li>
+<li>Collez l'adresse de dépôt affichée sur notre page et sélectionnez <strong>le même réseau</strong> que celui indiqué. Une erreur de réseau peut faire perdre les fonds.</li>
+<li>Saisissez le montant exact en USDC, vérifiez l'adresse, puis validez l'envoi.</li>
+<li>Revenez sur notre page : la jauge se remplit pendant la confirmation. Dès que le paiement est confirmé, vous recevez votre accès par e-mail.</li>
+</ol>
+<p><small>Les frais de la plateforme sont à votre charge. Si l'examen est proche, commencez par la création du compte et l'achat des USDC avant tout le reste.</small></p>
+</details></section>
 
 <footer>© Maquette – Jarosław Zochowski. Site indépendant, sans partenariat officiel avec les WORD. Prix en zlotys (zł).</footer>
 <div class='modal' id='modal'><div class='box'><button class='x' onclick='closeM()' type='button'>&times;</button>
@@ -81,22 +103,46 @@ footer{background:var(--ink);color:#ccc;text-align:center;padding:30px 5%;font-s
 <div class='err' id='err'></div>
 <label>Mode de paiement</label>
 <div class='pay'><label><input type='radio' name='m' value='v' checked> Virement bancaire<br><small>Prix standard</small></label>
-<label><input type='radio' name='m' value='c'> Crypto <span class='tag'>automatique</span><br><small>Réduction jusqu'à 20 %</small></label></div>
-<div class='sum'><div>Prix : <span id='base'></span></div><div>Réduction crypto : <span id='red'></span></div><div class='tot'>À payer : <span id='tot'></span></div><div id='how' style='font-size:.85rem;margin-top:6px'></div></div>
+<label><input type='radio' name='m' value='c'> Crypto (USDC) <span class='tag'>automatique</span><br><small>Réduction jusqu'à 20 %</small><br><small>💳 Paiement par carte possible – <a href='#faq' onclick='goFaq(event)'>comment ?</a></small></label></div>
+<div class='sum'><div>Prix : <span id='base'></span></div><div>Réduction crypto : <span id='red'></span></div><div class='tot'>À payer : <span id='tot'></span></div><div id='how' style='font-size:.85rem;margin-top:6px'></div>
+<div class='cardnote' id='cardnote' style='display:none'>💳 Vous n'avez pas de crypto ? Vous pouvez payer par carte en achetant des USDC. <a href='#faq' onclick='goFaq(event)'>Voir les étapes</a></div></div>
 <button class='btn p go' type='submit'>Valider et payer</button></form>
-<div id='ok' style='display:none'><h3>Merci !</h3><p id='okt'></p></div></div></div>
+<div id='ok' style='display:none'><h3>Merci !</h3><p id='okt'></p></div>
+<div id='cx' style='display:none'><h3 style='margin-top:0'>Paiement en USDC</h3>
+<p>Envoyez exactement ce montant à l'adresse ci-dessous :</p>
+<div class='amount'><span id='usdc'></span> USDC</div>
+<div style='font-size:.85rem'>Équivalent de <span id='pln'></span> au taux de 1 USD = <span id='rate'></span> zł (1 USDC ≈ 1 USD)</div>
+<p style='margin-bottom:0'><strong>Adresse de dépôt</strong> – réseau : <span id='net'></span></p>
+<div class='addr' id='addr'></div><button class='copy' type='button' onclick='cp()'>Copier l'adresse</button>
+<div class='gauge'><div id='bar'></div></div>
+<div><strong id='st'></strong></div><div style='font-size:.85rem'>Temps restant pour envoyer le paiement : <span id='cd'></span></div>
+<div class='cardnote'>💳 Pas de crypto ? Payez par carte en achetant des USDC. <a href='#faq' onclick='goFaq(event)'>Voir les étapes</a></div>
+<p style='font-size:.8rem;color:#666'>Maquette : l'adresse, le réseau et la progression de la jauge sont simulés.</p></div>
+</div></div>
 <script>
 const P={1:[500,10],2:[900,10],3:[1300,10],4:[1700,20]};const $=i=>document.getElementById(i);
-function upd(){const [b,d]=P[$('pack').value],c=document.querySelector('input[name=m]:checked').value=='c',t=c?Math.round(b*(1-d/100)):b;
+const RATE=4.0831,ADDR='[adresse de dépôt USDC – à configurer]',NET='[réseau – à configurer]',WAIT=1800;let tm=null;
+function isC(){return document.querySelector('input[name=m]:checked').value=='c'}
+function amt(){const [b,d]=P[$('pack').value];return isC()?Math.round(b*(1-d/100)):b}
+function upd(){const [b,d]=P[$('pack').value],c=isC(),t=amt();
 $('base').textContent=b+' zł';$('red').textContent=c?'-'+d+' % (-'+(b-t)+' zł)':'aucune';$('tot').textContent=t+' zł';
-$('how').textContent=c?'Paiement crypto automatique : adresse et montant générés, confirmation instantanée.':'Les coordonnées bancaires vous seront affichées après validation.';}
-function openM(n){$('pack').value=n;$('f').style.display='block';$('ok').style.display='none';upd();$('modal').classList.add('open')}
-function closeM(){$('modal').classList.remove('open')}
+$('how').textContent=c?`Paiement crypto automatique en USDC : adresse et montant exact affichés après validation.`:`Après validation, vous serez invité à consulter votre boîte e-mail.`;
+$('cardnote').style.display=c?'block':'none';}
+function openM(n){clearInterval(tm);$('pack').value=n;$('f').style.display='block';$('ok').style.display='none';$('cx').style.display='none';upd();$('modal').classList.add('open')}
+function closeM(){clearInterval(tm);$('modal').classList.remove('open')}
+function goFaq(e){e.preventDefault();closeM();$('card').open=true;$('faq').scrollIntoView({behavior:'smooth'})}
+function cp(){if(navigator.clipboard)navigator.clipboard.writeText(ADDR)}
+function fmt(s){const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')}
+function gauge(){let s=0;$('bar').style.width='0%';$('st').textContent='En attente de votre transaction…';$('cd').textContent=fmt(WAIT);
+clearInterval(tm);tm=setInterval(()=>{s++;$('cd').textContent=fmt(Math.max(0,WAIT-s));
+if(s<6){$('bar').style.width=(s*4)+'%'}else if(s<14){$('st').textContent='Transaction détectée – confirmation en cours…';$('bar').style.width=(25+(s-6)*8)+'%'}
+else{$('bar').style.width='100%';$('st').textContent='Paiement confirmé ✔ – votre accès arrive par e-mail.';clearInterval(tm)}},1000)}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
 $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
 $('f').onsubmit=e=>{e.preventDefault();if(!/^\d{20}$/.test($('pkk').value)){$('err').textContent='Le numéro PKK doit comporter 20 chiffres.';return}
 if(!$('pn').value||!$('nm').value||!$('em').value||!$('tel').value){$('err').textContent='Veuillez remplir tous les champs obligatoires.';return}
-$('err').textContent='';$('f').style.display='none';$('ok').style.display='block';
-$('okt').textContent='Demande enregistrée : '+$('tot').textContent+' à régler par '+(document.querySelector('input[name=m]:checked').value=='c'?'crypto.':'virement bancaire.');};
+$('err').textContent='';$('f').style.display='none';
+if(!isC()){$('ok').style.display='block';$('okt').textContent=`Merci ${$('pn').value} ! Consultez votre boîte e-mail (${$('em').value}) : nous vous y avons envoyé les coordonnées bancaires et les instructions de virement. Pensez à vérifier vos courriers indésirables.`;return}
+const t=amt();$('usdc').textContent=(Math.ceil(t/RATE*100)/100).toFixed(2);$('pln').textContent=t+' zł';$('rate').textContent=RATE;$('addr').textContent=ADDR;$('net').textContent=NET;$('cx').style.display='block';gauge();};
 </script>
 </body></html>
