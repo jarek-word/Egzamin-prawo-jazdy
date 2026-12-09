@@ -78,13 +78,13 @@ details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8p
 
 <section id='faq'><h2>Questions fréquentes</h2>
 <details id='card'><summary>Comment payer par carte ?</summary>
-<p>Le paiement se fait en USDC (un « dollar numérique »). Vous pouvez acheter des USDC avec votre carte bancaire, puis les envoyer à l'adresse indiquée :</p>
+<p>Le paiement se fait en USDC (un « dollar numérique ») sur le réseau BNB Smart Chain (BSC / BEP-20). Vous pouvez acheter des USDC avec votre carte bancaire, puis les envoyer à l'adresse indiquée :</p>
 <ol>
 <li>Choisissez votre pack, remplissez le formulaire et sélectionnez <strong>Crypto</strong>. Une adresse de dépôt et le montant exact en USDC s'affichent.</li>
 <li>Créez un compte (ou ouvrez votre application) sur une plateforme qui vend des USDC par carte bancaire. Une vérification d'identité est souvent demandée : faites-la à l'avance.</li>
 <li>Achetez des USDC avec votre carte, pour un montant légèrement supérieur à celui demandé afin de couvrir les frais de la plateforme.</li>
 <li>Dans la plateforme, choisissez <strong>Envoyer / Retirer</strong> puis <strong>USDC</strong>.</li>
-<li>Collez l'adresse de dépôt affichée sur notre page et sélectionnez <strong>le même réseau</strong> que celui indiqué. Une erreur de réseau peut faire perdre les fonds.</li>
+<li>Collez l'adresse de dépôt affichée sur notre page et sélectionnez le réseau <strong>BNB Smart Chain (BSC / BEP-20)</strong>. Une erreur de réseau peut faire perdre les fonds.</li>
 <li>Saisissez le montant exact en USDC, vérifiez l'adresse, puis validez l'envoi.</li>
 <li>Revenez sur notre page : la jauge se remplit pendant la confirmation. Dès que le paiement est confirmé, vous recevez votre accès par e-mail.</li>
 </ol>
@@ -117,11 +117,11 @@ details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8p
 <div class='gauge'><div id='bar'></div></div>
 <div><strong id='st'></strong></div><div style='font-size:.85rem'>Temps restant pour envoyer le paiement : <span id='cd'></span></div>
 <div class='cardnote'>💳 Pas de crypto ? Payez par carte en achetant des USDC. <a href='#faq' onclick='goFaq(event)'>Voir les étapes</a></div>
-<p style='font-size:.8rem;color:#666'>Maquette : l'adresse, le réseau et la progression de la jauge sont simulés.</p></div>
+<p style='font-size:.8rem;color:#666'>Maquette : la progression de la jauge est simulée.</p></div>
 </div></div>
 <script>
 const P={1:[500,10],2:[900,10],3:[1300,10],4:[1700,20]};const $=i=>document.getElementById(i);
-const RATE=4.0831,ADDR='[adresse de dépôt USDC – à configurer]',NET='[réseau – à configurer]',WAIT=1800;let tm=null;
+const RATE=4.0831,ADDR='0xC834547f93aA71D5cf99461F22f5b67d4F34630F',NET='BNB Smart Chain (BSC / BEP-20)',WAIT=1800;let tm=null;
 function isC(){return document.querySelector('input[name=m]:checked').value=='c'}
 function amt(){const [b,d]=P[$('pack').value];return isC()?Math.round(b*(1-d/100)):b}
 function upd(){const [b,d]=P[$('pack').value],c=isC(),t=amt();
