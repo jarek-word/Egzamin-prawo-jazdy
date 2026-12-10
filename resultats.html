@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang='pl'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Egzamin Prawo Jazdy – Wyniki / Results / Résultats</title>
+<style>
+:root{--ink:#0f1b3d;--muted:#5b6785;--accent:#e63946;--blue:#1d4e89;--line:#e4e9f2;--r:16px;--sh:0 4px 20px rgba(15,27,61,.07)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;line-height:1.6;color:var(--ink);background:#f5f7fb}
+.wrap{max-width:1000px;margin:auto;padding:28px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{color:var(--ink);font-weight:600;text-decoration:none;border:1.5px solid var(--ink);border-radius:8px;padding:4px 12px;background:#fff}
+.back:hover{background:var(--ink);color:#fff}
+.lang{display:flex;gap:6px;justify-content:flex-end}
+.lang button{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:4px 10px;font-weight:600;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+h2{font-size:clamp(1.5rem,5vw,2rem);margin:.4em 0 .3em}
+h3{margin:34px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;text-align:center}
+.kpi b{display:block;font-size:1.9rem;color:var(--accent);line-height:1.2}
+.kpi span{color:var(--muted);font-size:.9rem}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-top:18px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.lsw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+#chart{width:100%;height:auto;display:block}
+.rinfo{text-align:center;font-weight:600;font-size:.92rem;margin:8px 0 0;min-height:1.6em}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.show .bar{transform:scaleY(1)}
+.ln{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);transition:stroke-dashoffset 1.8s ease .4s}
+.show .ln{stroke-dashoffset:0}
+.dot{opacity:0;transition:opacity .4s;cursor:pointer}
+.show .dot{opacity:1}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);font-size:.95rem}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#fff;font-size:.85rem}
+tr.top td{background:#eaf7f4}
+.meter{height:8px;background:#e1e5ee;border-radius:5px;overflow:hidden;margin-top:6px;min-width:90px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a9d8f,#1d4e89);transition:width 1.4s ease .3s}
+.show .meter i{width:var(--w)}
+.note{color:var(--muted);font-size:.85rem;margin-top:14px}
+</style></head><body>
+<div class='wrap' id='res'>
+<div class='top'><a class='back' href='site_zochowski.html' data-i='back'></a><div class='lang'><button data-l='pl'>PL</button><button data-l='en'>EN</button><button data-l='fr'>FR</button></div></div>
+<h2 data-i='h'></h2>
+<p data-i='p'></p>
+<div class='kpis' id='kpis'></div>
+<div class='chartbox'>
+<div class='lgd'>
+<span><i class='lsw' style='background:#d5ddef'></i><span data-i='lc'></span></span>
+<span><i class='lsw' style='background:#1d4e89'></i><span data-i='lp'></span></span>
+<span><i class='lsw' style='background:#e63946'></i><span data-i='lr'></span></span>
+</div>
+<svg id='chart' viewBox='0 0 640 320' role='img'></svg>
+<p class='rinfo' id='info'></p>
+</div>
+<h3 data-i='ty'></h3>
+<div class='tw'><table><thead><tr><th data-i='y'></th><th data-i='c'></th><th data-i='p2'></th><th data-i='r'></th></tr></thead><tbody id='ytb'></tbody></table></div>
+<h3 data-i='tp'></h3>
+<div class='tw'><table><thead><tr><th data-i='pk'></th><th data-i='sh'></th><th data-i='fl'></th><th data-i='r'></th></tr></thead><tbody id='ptb'></tbody></table></div>
+<p class='note' id='note'></p>
+</div>
+<script>
+const RES=[[2018,125,123],[2019,395,389],[2020,639,467],[2021,743,684],[2022,1001,907],[2023,1233,1233],[2024,1422,1422],[2025,1700,1696],[2026,1688,1688]];
+const PK=[[1,18,73],[2,11,27],[3,29,0],[4,42,0]];
+const T={
+pl:{back:'← Strona główna',h:'Wyniki naszych kandydatów 2018–2026',p:'Liczba kandydatów, którzy zdali egzamin, w porównaniu z liczbą kandydatów w danym roku.',kc:'Kandydatów łącznie',kp:'Zdali',kr:'Skuteczność ogółem',lc:'Kandydaci',lp:'Zdali',lr:'Skuteczność (%)',hint:'Najedź kursorem lub dotknij roku, aby zobaczyć szczegóły.',ty:'Skuteczność w poszczególnych latach',tp:'Skuteczność według pakietu',y:'Rok',c:'Kandydaci',p2:'Zdali',r:'Skuteczność',pk:'Pakiet',sh:'Udział w subskrypcjach',fl:'Udział w niezdanych',n1:'Pakiet Podstawowy',n2:'Pakiet Społeczność',n3:'Pakiet Coaching',n4:'Pakiet Pilny',note:'Obliczenia na podstawie wszystkich kandydatów z lat 2018–2026 ({c} osób, w tym {f} niezdanych): udział pakietów w subskrypcjach i w niezdanych egzaminach. W pakietach Coaching i Pilny nie było niezdanych egzaminów, stąd 100 %.'},
+en:{back:'← Home',h:'Our candidates’ results 2018–2026',p:'Number of candidates who passed, compared with the number of candidates each year.',kc:'Total candidates',kp:'Passed',kr:'Overall success rate',lc:'Candidates',lp:'Passed',lr:'Success rate (%)',hint:'Hover or tap a year to see the details.',ty:'Success rate by year',tp:'Success rate by pack',y:'Year',c:'Candidates',p2:'Passed',r:'Success rate',pk:'Pack',sh:'Share of subscriptions',fl:'Share of failures',n1:'Essential Pack',n2:'Community Pack',n3:'Coaching Pack',n4:'Urgent Pack',note:'Calculated from all candidates between 2018 and 2026 ({c} people, including {f} who failed): each pack’s share of subscriptions and of failed exams. The Coaching and Urgent packs had no failed exams, hence 100%.'},
+fr:{back:'← Accueil',h:'Les résultats de nos candidats 2018–2026',p:'Nombre de candidats ayant réussi, comparé au nombre de candidats de chaque année.',kc:'Candidats au total',kp:'Réussites',kr:'Taux de réussite global',lc:'Candidats',lp:'Réussites',lr:'Taux de réussite (%)',hint:'Survolez ou touchez une année pour voir le détail.',ty:'Taux de réussite par année',tp:'Taux de réussite par pack',y:'Année',c:'Candidats',p2:'Réussites',r:'Taux de réussite',pk:'Pack',sh:'Part des souscriptions',fl:'Part des échecs',n1:'Pack Essentiel',n2:'Pack Communauté',n3:'Pack Coaching',n4:'Pack Urgence',note:'Calculé sur l’ensemble des candidats de 2018 à 2026 ({c} personnes, dont {f} échecs) : part de chaque pack dans les souscriptions et dans les examens échoués. Les packs Coaching et Urgence n’ont enregistré aucun échec, d’où 100 %.'}
+};
+let L='pl',on=false;
+try{const s=localStorage.getItem('lang');if(s&&T[s])L=s}catch(e){}
+const $=i=>document.getElementById(i);
+const t=k=>T[L][k];
+const nf=(x,d)=>x.toLocaleString(L,{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+const pc=x=>Math.abs(x-100)<1e-9?'100 %':nf(Math.round(x*10)/10,1)+' %';
+function info(i){const r=RES[i];$('info').textContent=r[0]+' : '+nf(r[2])+' / '+nf(r[1])+' – '+pc(r[2]/r[1]*100)}
+function render(){
+const tc=RES.reduce((a,r)=>a+r[1],0),tp=RES.reduce((a,r)=>a+r[2],0),tf=tc-tp;
+$('res').classList.toggle('show',on);
+document.documentElement.lang=L;
+document.querySelectorAll('[data-i]').forEach(e=>{if(T[L][e.dataset.i]!==undefined)e.textContent=t(e.dataset.i)});
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+$('kpis').innerHTML=[[t('kc'),tc,0],[t('kp'),tp,0],[t('kr'),tp/tc*100,1]].map(k=>`<div class='kpi'><b class='cnt' data-v='${k[1]}' data-d='${k[2]}'>${on?(k[2]?pc(k[1]):nf(k[1])):(k[2]?'0 %':'0')}</b><span>${k[0]}</span></div>`).join('');
+const W=640,H=320,pl=46,pr=14,pt=22,pb=34,iw=W-pl-pr,ih=H-pt-pb,sw=iw/RES.length,mx=1800;
+let g='';
+[70,80,90,100].forEach(v=>{const y=pt+(100-v)/30*ih;g+=`<line x1='${pl}' x2='${W-pr}' y1='${y}' y2='${y}' stroke='#e4e9f2'/><text x='${pl-6}' y='${y+4}' text-anchor='end' font-size='11' fill='#5b6785'>${v}%</text>`});
+const pts=[];
+RES.forEach((r,i)=>{
+const x=pl+i*sw+sw*.16,bw=sw*.68,hc=r[1]/mx*ih,hp=r[2]/mx*ih,cx=pl+i*sw+sw/2,cy=pt+(100-r[2]/r[1]*100)/30*ih;
+pts.push([cx,cy]);
+g+=`<rect class='bar' data-i='${i}' style='transition-delay:${i*90}ms' x='${x}' y='${pt+ih-hc}' width='${bw}' height='${hc}' rx='3' fill='#d5ddef'/>`;
+g+=`<rect class='bar' data-i='${i}' style='transition-delay:${i*90+120}ms' x='${x+bw*.2}' y='${pt+ih-hp}' width='${bw*.6}' height='${hp}' rx='3' fill='#1d4e89'/>`;
+g+=`<text x='${cx}' y='${H-12}' text-anchor='middle' font-size='11' fill='#5b6785'>${r[0]}</text>`;
+});
+g+=`<path class='ln' d='${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}' fill='none' stroke='#e63946' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>`;
+pts.forEach((p,i)=>{g+=`<g class='dot' data-i='${i}' style='transition-delay:${500+i*170}ms'><circle cx='${p[0]}' cy='${p[1]}' r='5' fill='#fff' stroke='#e63946' stroke-width='3'/><circle cx='${p[0]}' cy='${p[1]}' r='16' fill='transparent'/></g>`});
+$('chart').innerHTML=g;
+const ln=$('chart').querySelector('.ln');ln.style.setProperty('--len',ln.getTotalLength());
+$('ytb').innerHTML=RES.map(r=>{const q=r[2]/r[1]*100;return `<tr><td>${r[0]}</td><td>${nf(r[1])}</td><td>${nf(r[2])}</td><td><b>${pc(q)}</b><div class='meter'><i style='--w:${q}%'></i></div></td></tr>`}).join('');
+const pk=PK.map(p=>({n:p[0],s:p[1],f:p[2],q:100*(1-(p[2]/100*tf)/(p[1]/100*tc))})).sort((a,b)=>b.q-a.q||a.n-b.n);
+$('ptb').innerHTML=pk.map(p=>`<tr${p.q>=100?' class=top':''}><td>${t('n'+p.n)}</td><td>${p.s} %</td><td>${p.f} %</td><td><b>${pc(p.q)}</b><div class='meter'><i style='--w:${p.q}%'></i></div></td></tr>`).join('');
+$('note').textContent=t('note').replace('{c}',nf(tc)).replace('{f}',nf(tf));
+$('info').textContent=t('hint');
+}
+function count(){document.querySelectorAll('.cnt').forEach(el=>{const v=+el.dataset.v,d=+el.dataset.d,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/1500),e=1-Math.pow(1-k,3);el.textContent=d?pc(v*e):nf(Math.round(v*e));if(k<1)requestAnimationFrame(f)})(t0)})}
+function go(){if(on)return;on=true;$('res').classList.add('show');count()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(e){}render()});
+const h=e=>{const el=e.target.closest&&e.target.closest('[data-i]');if(el&&/^\d+$/.test(el.dataset.i))info(+el.dataset.i)};
+$('chart').addEventListener('mouseover',h);
+$('chart').addEventListener('click',h);
+$('chart').addEventListener('touchstart',h,{passive:true});
+render();
+if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){go();o.disconnect()}})},{threshold:.2}).observe($('res'))}else go();
+</script>
+</body></html>
