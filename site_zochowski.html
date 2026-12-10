@@ -147,7 +147,7 @@ details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8p
 </div></div>
 <script>
 const P={1:[500,10],2:[900,10],3:[1300,10],4:[1700,20]};const $=i=>document.getElementById(i);
-const COINS={TRX:{n:'TRX (Tron)',pln:1.1053,addr:'[adresse TRX – à configurer]'},DOGE:{n:'DOGE (Dogecoin)',pln:0.1984,addr:'[adresse DOGE – à configurer]'}};
+const COINS={TRX:{n:'TRX (Tron)',pln:1.1053,addr:'TX3KMgqV9pKoovgSVPZRt1tQvCtWCC5u6E'},DOGE:{n:'DOGE (Dogecoin)',pln:0.1984,addr:'DBmiaMvHLk7hLP9Y1kLsKpAJeMudDh4LdC'}};
 const PARTNERS=[{name:'FastChange',coin:'TRX',url:'https://fastchange.me/change/visamastercard_eur-itez_trx'},{name:'Crypster',coin:'TRX',url:'https://crypster.net/deal/visamastercard_eur-itez_trx'},{name:'First-BTC',coin:'DOGE',url:'https://first-btc.io/exchange/cardeur-to-doge'}];
 const WAIT=1800,SHOW=120;let tm=null;
 function renderP(){$('plist').innerHTML=PARTNERS.map(p=>`<div class='card pcard'><h3>${p.name}</h3><p>Achat de ${p.coin} par carte</p><a class='btn p' href='${p.url}' target='_blank' rel='noopener'>Visiter le site</a></div>`).join('')}
