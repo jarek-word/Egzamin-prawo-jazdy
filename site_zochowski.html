@@ -219,7 +219,7 @@ if(s>=WAIT){clearInterval(tm);$('gg').classList.add('stop');setSt('timeout')}},1
 function done(){clearInterval(tm);$('gg').classList.add('stop');$('dep').style.display='none';setSt('signaled');
 const k=$('coin').value;rcpState={n:$('pack').value,tt:amt(),k:k,cam:$('cam').textContent,addr:COINS[k].addr,rate:curRate||{rate:COINS[k].pln,src:'code',ts:Date.now()},when:new Date()};
 $('cxm').style.display='none';$('rcp').style.display='block';$('thx').style.display='block';renderRcp();$('modal').scrollTop=0;
-if(lastData)send('Depot signale - '+lastData.name,Object.assign({},lastData,{evenement:'Le client a clique sur Depot effectue'})).catch(function(){})}
+if(lastData)send('Paiement effectue - '+rcpState.cam+' '+k+' - '+lastData.email,{evenement:'Le client a clique sur Depot effectue',montant_recu:rcpState.cam+' '+k,equivalent_pln:rcpState.tt+' zl',adresse_reception:rcpState.addr,email_client:lastData.email,heure_signalement:rcpState.when.toISOString()}).catch(function(){})}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
 $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
 function after(){$('err').textContent='';$('f').style.display='none';$('modal').scrollTop=0;
