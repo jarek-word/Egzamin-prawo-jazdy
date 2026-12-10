@@ -32,7 +32,8 @@ footer{background:var(--ink);color:#ccc;text-align:center;padding:30px 5%;font-s
 .cardnote{background:#e8f4f2;border-left:4px solid #2a9d8f;padding:8px 12px;margin-top:10px;font-size:.85rem;border-radius:4px}.cardnote a,.pay a{color:var(--blue);font-weight:600}
 .addr{background:#f0f2f5;border:1px dashed #888;border-radius:8px;padding:12px;word-break:break-all;font-family:monospace;margin:8px 0}
 .amount{font-size:1.8rem;font-weight:700;color:var(--accent)}
-.gauge{height:18px;background:#e1e5ea;border-radius:9px;overflow:hidden;margin:14px 0 6px}.gauge div{height:100%;width:0;background:linear-gradient(90deg,#2a9d8f,#1d4e89);transition:width .8s}
+.gauge{height:18px;background:#e1e5ea;border-radius:9px;overflow:hidden;margin:14px 0 6px}.gauge div{height:100%;width:30%;background:linear-gradient(90deg,#2a9d8f,#1d4e89);border-radius:9px;animation:mv 1.8s ease-in-out infinite}.gauge.stop div{animation:none;width:0}
+@keyframes mv{0%{margin-left:-30%}100%{margin-left:100%}}
 .copy{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;padding:6px 12px;cursor:pointer}
 details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8px #0001}summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:1.1rem}
 </style></head><body>
@@ -93,7 +94,7 @@ details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8p
 <li>Chez un partenaire vérifié qui le permet, lancez l'achat d'USDC par carte et collez notre adresse comme adresse de réception, sur le réseau BNB Smart Chain (BSC / BEP-20).</li>
 <li>Indiquez le montant exact et validez : les USDC arrivent directement chez nous, sans passer par votre portefeuille.</li>
 </ol>
-<p>Dans les deux cas, revenez sur notre page : la jauge se remplit pendant la confirmation. Dès que le paiement est validé, vous recevez votre PDF par e-mail.</p>
+<p>Dans les deux cas, revenez sur notre page. La jauge reste en attente pendant que vous effectuez le paiement. Une fois l'envoi fait, cliquez sur <strong>« Dépôt effectué »</strong> lorsque le bouton apparaît (environ 2 minutes après l'affichage de l'adresse) : nous validons votre commande dès que la transaction a assez de confirmations, puis vous recevez votre PDF par e-mail.</p>
 <p><strong>Nos partenaires vérifiés :</strong> [liste à compléter]</p>
 <p><small>Les frais du partenaire sont à votre charge. Si l'examen est proche, commencez par la création du compte et la vérification d'identité.</small></p>
 </details></section>
@@ -121,14 +122,16 @@ details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8p
 <div style='font-size:.85rem'>Équivalent de <span id='pln'></span> au taux de 1 USD = <span id='rate'></span> zł (1 USDC ≈ 1 USD)</div>
 <p style='margin-bottom:0'><strong>Adresse de dépôt</strong> – réseau : <span id='net'></span></p>
 <div class='addr' id='addr'></div><button class='copy' type='button' onclick='cp()'>Copier l'adresse</button>
-<div class='gauge'><div id='bar'></div></div>
+<div class='gauge' id='gg'><div id='bar'></div></div>
 <div><strong id='st'></strong></div><div style='font-size:.85rem'>Temps restant pour envoyer le paiement : <span id='cd'></span></div>
+<button class='btn p go' id='dep' type='button' style='display:none' onclick='done()'>Dépôt effectué</button>
+<div class='cardnote' id='thx' style='display:none'><strong>Merci !</strong> Nous allons prendre votre transaction en compte et valider automatiquement l'opération dès que nous aurons assez de confirmations. Vous recevrez votre PDF par e-mail.</div>
 <div class='cardnote'>💳 Pas de paiement direct par carte. Achetez des USDC par carte chez nos partenaires vérifiés, puis envoyez-les, ou collez cette adresse comme adresse de réception lors de l'achat. <a href='#faq' onclick='goFaq(event)'>Voir les étapes</a></div>
-<p style='font-size:.8rem;color:#666'>Maquette : la progression de la jauge est simulée.</p></div>
+</div>
 </div></div>
 <script>
 const P={1:[500,10],2:[900,10],3:[1300,10],4:[1700,20]};const $=i=>document.getElementById(i);
-const RATE=4.0831,ADDR='0xC834547f93aA71D5cf99461F22f5b67d4F34630F',NET='BNB Smart Chain (BSC / BEP-20)',WAIT=1800;let tm=null;
+const RATE=4.0831,ADDR='0xC834547f93aA71D5cf99461F22f5b67d4F34630F',NET='BNB Smart Chain (BSC / BEP-20)',WAIT=1800,SHOW=120;let tm=null;
 function isC(){return document.querySelector('input[name=m]:checked').value=='c'}
 function amt(){const [b,d]=P[$('pack').value];return isC()?Math.round(b*(1-d/100)):b}
 function upd(){const [b,d]=P[$('pack').value],c=isC(),t=amt();
@@ -140,10 +143,11 @@ function closeM(){clearInterval(tm);$('modal').classList.remove('open')}
 function goFaq(e){e.preventDefault();closeM();$('card').open=true;$('faq').scrollIntoView({behavior:'smooth'})}
 function cp(){if(navigator.clipboard)navigator.clipboard.writeText(ADDR)}
 function fmt(s){const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')}
-function gauge(){let s=0;$('bar').style.width='0%';$('st').textContent='En attente de votre transaction…';$('cd').textContent=fmt(WAIT);
+function gauge(){let s=0;$('gg').classList.remove('stop');$('dep').style.display='none';$('thx').style.display='none';$('st').textContent='En attente de votre transaction…';$('cd').textContent=fmt(WAIT);
 clearInterval(tm);tm=setInterval(()=>{s++;$('cd').textContent=fmt(Math.max(0,WAIT-s));
-if(s<6){$('bar').style.width=(s*4)+'%'}else if(s<14){$('st').textContent='Transaction détectée – confirmation en cours…';$('bar').style.width=(25+(s-6)*8)+'%'}
-else{$('bar').style.width='100%';$('st').textContent='Paiement confirmé ✔ – votre accès arrive par e-mail.';clearInterval(tm)}},1000)}
+if(s>=SHOW){$('dep').style.display='block'}
+if(s>=WAIT){clearInterval(tm);$('gg').classList.add('stop');$('st').textContent='Temps écoulé. Si vous avez déjà envoyé le paiement, cliquez sur « Dépôt effectué ».'}},1000)}
+function done(){clearInterval(tm);$('gg').classList.add('stop');$('dep').style.display='none';$('st').textContent='Dépôt signalé – en attente de confirmations.';$('thx').style.display='block'}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
 $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
 $('f').onsubmit=e=>{e.preventDefault();if(!/^\d{20}$/.test($('pkk').value)){$('err').textContent='Le numéro PKK doit comporter 20 chiffres.';return}
