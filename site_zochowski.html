@@ -36,8 +36,10 @@ footer{background:var(--ink);color:#ccc;text-align:center;padding:30px 5%;font-s
 @keyframes mv{0%{margin-left:-30%}100%{margin-left:100%}}
 .copy{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;padding:6px 12px;cursor:pointer}
 details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8px #0001}summary{cursor:pointer;font-weight:700;color:var(--blue);font-size:1.1rem}
+.warn{background:#fff3cd;border-left:4px solid #e0a800;padding:10px 14px;border-radius:4px;font-size:.9rem;margin-top:16px}
+.pcard{text-align:center}.pcard .ph{color:#888;font-size:.85rem}
 </style></head><body>
-<header><strong>J. Zochowski · Prawo jazdy</strong><nav><a href='#accueil'>Accueil</a><a href='#apropos'>À propos</a><a href='#pdf'>Les PDF</a><a href='#faq'>FAQ</a></nav></header>
+<header><strong>J. Zochowski · Prawo jazdy</strong><nav><a href='#accueil'>Accueil</a><a href='#apropos'>À propos</a><a href='#pdf'>Les PDF</a><a href='#partenaires'>Acheter des USDC</a><a href='#faq'>FAQ</a></nav></header>
 <div class='note'>Maquette – contenu fictif, à ne pas publier tel quel.</div>
 
 <div id='accueil' class='hero'>
@@ -73,29 +75,41 @@ details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8p
 <div class='card'><h3>Pack Communauté</h3><div class='price'>900 zł</div><p>Accès 2 mois</p><ul><li>Tout le pack Essentiel, avec la mise à jour du mois suivant</li><li>Accès à mon groupe de candidats ayant réussi et de candidats en attente d'examen, comme vous</li></ul><a class='btn p' href='#' data-pack='2'>S'abonner</a></div>
 <div class='card'><h3>Pack Coaching</h3><div class='price'>1300 zł</div><p>Accès 2 mois</p><ul><li>Tout le pack Communauté</li><li>Une conférence vidéo avec moi</li></ul><a class='btn p' href='#' data-pack='3'>S'abonner</a></div>
 <div class='card' style='border:3px solid var(--accent)'><h3>Pack Urgence</h3><div class='price'>1700 zł</div><p>Accès 2 mois</p><ul><li>Tout le pack Coaching</li><li>Appel urgent et prise en charge immédiate</li><li>Pour ceux qui découvrent le site et passent l'examen demain, voire dans 1 h</li></ul><a class='btn p' href='#' data-pack='4'>S'abonner en urgence</a></div></div>
-<div class='cardnote'>💳 Le paiement direct par carte n'est pas disponible. Vous pouvez utiliser votre carte pour acheter des USDC chez nos partenaires vérifiés, puis payer en crypto (jusqu'à -20 %). <a href='#faq' onclick='goFaq(event)'>Voir comment faire</a>.</div>
+<div class='cardnote'>💳 Le paiement direct par carte n'est pas disponible. Vous pouvez utiliser votre carte pour acheter des USDC chez nos partenaires vérifiés, en indiquant l'adresse de notre site comme adresse de réception, puis payer en crypto (jusqu'à -20 %). <a href='#partenaires'>Voir comment faire</a>.</div>
 <h3 style='margin-top:40px'>Structure d'un PDF</h3>
 <ul><li>Les nouveautés du mois</li><li>Questions par thème (priorités, panneaux, sécurité)</li><li>Explications simples</li><li>Mini-test d'autoévaluation</li></ul></section>
 
+<section id='partenaires'><h2>Comment acheter des USDC</h2>
+<p>Pour payer en crypto, il vous faut des USDC. Trouvez l'offre adaptée chez l'un de nos partenaires vérifiés et achetez avec votre carte en indiquant l'adresse de notre site comme adresse de réception.</p>
+<ol class='steps'>
+<li>Sur notre page de paiement, choisissez <strong>Crypto</strong> et copiez l'adresse de dépôt affichée.</li>
+<li>Cliquez sur le lien d'un de nos partenaires vérifiés, dans la liste ci-dessous.</li>
+<li>Renseignez vos informations sur le site du partenaire (compte, identité si elle est demandée).</li>
+<li>Choisissez l'achat d'USDC par carte et indiquez le montant exact affiché sur notre page de paiement.</li>
+<li>Dans le champ <strong>adresse de réception</strong>, collez l'adresse de notre site et sélectionnez le réseau BNB Smart Chain (BSC / BEP-20).</li>
+<li>Validez la transaction.</li>
+<li>Effectuez la petite vérification de sécurité demandée (confirmation dans l'application de votre banque ou code reçu par SMS) : elle prouve que vous êtes bien le titulaire de la carte et permet à votre banque de valider le paiement.</li>
+<li>Revenez sur notre page et cliquez sur « Dépôt effectué » quand le bouton apparaît. Nous validons dès que la transaction a assez de confirmations.</li>
+</ol>
+<h3 style='margin-top:30px'>Nos partenaires vérifiés</h3>
+<div class='grid' id='plist'></div>
+<div class='warn'>Les frais et conditions sont fixés par chaque partenaire. Vérifiez toujours l'adresse et le réseau avant de valider : une erreur peut entraîner une perte définitive des fonds.</div>
+</section>
+
 <section id='faq'><h2>Questions fréquentes</h2>
 <details id='card'><summary>Comment payer par carte ?</summary>
-<p>Le paiement direct par carte n'est pas possible : le règlement se fait en USDC sur le réseau BNB Smart Chain (BSC / BEP-20). En revanche, vous pouvez utiliser votre carte bancaire pour acheter des USDC chez l'un de nos partenaires vérifiés. Deux options :</p>
-<p><strong>Option A – Acheter, puis envoyer</strong></p>
+<p>Le paiement direct par carte n'est pas possible : le règlement se fait en USDC sur le réseau BNB Smart Chain (BSC / BEP-20). En revanche, vous pouvez acheter ces USDC avec votre carte bancaire chez l'un de nos partenaires vérifiés, en indiquant l'adresse de notre site comme adresse de réception :</p>
 <ol>
-<li>Choisissez votre pack, remplissez le formulaire et sélectionnez <strong>Crypto</strong>. Le montant exact en USDC et notre adresse de dépôt s'affichent.</li>
-<li>Chez un partenaire vérifié, créez un compte et passez la vérification d'identité si elle est demandée. Faites-le à l'avance.</li>
-<li>Achetez des USDC avec votre carte, pour un montant légèrement supérieur à celui demandé afin de couvrir les frais.</li>
-<li>Choisissez <strong>Envoyer / Retirer</strong>, puis <strong>USDC</strong>, collez notre adresse et sélectionnez le réseau <strong>BNB Smart Chain (BSC / BEP-20)</strong>. Une erreur de réseau peut faire perdre les fonds.</li>
-<li>Saisissez le montant exact et validez l'envoi.</li>
+<li>Choisissez votre pack, remplissez le formulaire et sélectionnez <strong>Crypto</strong>. Copiez l'adresse de dépôt affichée.</li>
+<li>Cliquez sur le lien d'un de nos partenaires vérifiés et renseignez vos informations.</li>
+<li>Choisissez l'achat d'USDC par carte, avec le montant exact affiché sur notre page.</li>
+<li>Dans le champ <strong>adresse de réception</strong>, collez l'adresse de notre site et sélectionnez le réseau <strong>BNB Smart Chain (BSC / BEP-20)</strong>.</li>
+<li>Validez la transaction.</li>
+<li>Effectuez la petite vérification de sécurité demandée : elle prouve que vous êtes le titulaire de la carte et permet à votre banque de valider le paiement.</li>
+<li>Revenez sur notre page. La jauge reste en attente pendant que le paiement arrive. Cliquez sur <strong>« Dépôt effectué »</strong> quand le bouton apparaît (environ 2 minutes après l'affichage de l'adresse).</li>
+<li>Nous validons votre commande dès que la transaction a assez de confirmations, puis vous recevez votre PDF par e-mail.</li>
 </ol>
-<p><strong>Option B – Acheter directement vers notre adresse</strong></p>
-<ol>
-<li>Choisissez votre pack, sélectionnez <strong>Crypto</strong> et copiez notre adresse de dépôt.</li>
-<li>Chez un partenaire vérifié qui le permet, lancez l'achat d'USDC par carte et collez notre adresse comme adresse de réception, sur le réseau BNB Smart Chain (BSC / BEP-20).</li>
-<li>Indiquez le montant exact et validez : les USDC arrivent directement chez nous, sans passer par votre portefeuille.</li>
-</ol>
-<p>Dans les deux cas, revenez sur notre page. La jauge reste en attente pendant que vous effectuez le paiement. Une fois l'envoi fait, cliquez sur <strong>« Dépôt effectué »</strong> lorsque le bouton apparaît (environ 2 minutes après l'affichage de l'adresse) : nous validons votre commande dès que la transaction a assez de confirmations, puis vous recevez votre PDF par e-mail.</p>
-<p><strong>Nos partenaires vérifiés :</strong> [liste à compléter]</p>
+<p>Retrouvez nos partenaires vérifiés dans la section <a href='#partenaires'>Comment acheter des USDC</a>.</p>
 <p><small>Les frais du partenaire sont à votre charge. Si l'examen est proche, commencez par la création du compte et la vérification d'identité.</small></p>
 </details></section>
 
@@ -111,27 +125,30 @@ details{background:#fff;border-radius:10px;padding:16px 20px;box-shadow:0 2px 8p
 <div class='err' id='err'></div>
 <label>Mode de paiement</label>
 <div class='pay'><label><input type='radio' name='m' value='v' checked> Virement bancaire<br><small>Prix standard</small></label>
-<label><input type='radio' name='m' value='c'> Crypto (USDC) <span class='tag'>automatique</span><br><small>Réduction jusqu'à 20 %</small><br><small>💳 Pas de paiement direct par carte : achetez vos USDC par carte chez nos partenaires – <a href='#faq' onclick='goFaq(event)'>comment ?</a></small></label></div>
+<label><input type='radio' name='m' value='c'> Crypto (USDC) <span class='tag'>automatique</span><br><small>Réduction jusqu'à 20 %</small><br><small>💳 Pas de paiement direct par carte : achetez vos USDC par carte chez nos partenaires – <a href='#partenaires' onclick='closeM()'>comment ?</a></small></label></div>
 <div class='sum'><div>Prix : <span id='base'></span></div><div>Réduction crypto : <span id='red'></span></div><div class='tot'>À payer : <span id='tot'></span></div><div id='how' style='font-size:.85rem;margin-top:6px'></div>
-<div class='cardnote' id='cardnote' style='display:none'>💳 Pas de crypto ? Achetez des USDC avec votre carte chez nos partenaires vérifiés, puis payez, ou utilisez notre adresse comme adresse de réception lors de l'achat. <a href='#faq' onclick='goFaq(event)'>Voir les étapes</a></div></div>
+<div class='cardnote' id='cardnote' style='display:none'>💳 Pas de crypto ? Achetez des USDC avec votre carte chez l'un de nos partenaires vérifiés, en indiquant l'adresse de notre site comme adresse de réception. <a href='#partenaires' onclick='closeM()'>Voir comment faire</a></div></div>
 <button class='btn p go' type='submit'>Valider et payer</button></form>
 <div id='ok' style='display:none'><h3>Merci !</h3><p id='okt'></p></div>
 <div id='cx' style='display:none'><h3 style='margin-top:0'>Paiement en USDC</h3>
-<p>Envoyez exactement ce montant à l'adresse ci-dessous :</p>
+<p>Le montant exact à faire parvenir à l'adresse ci-dessous :</p>
 <div class='amount'><span id='usdc'></span> USDC</div>
 <div style='font-size:.85rem'>Équivalent de <span id='pln'></span> au taux de 1 USD = <span id='rate'></span> zł (1 USDC ≈ 1 USD)</div>
 <p style='margin-bottom:0'><strong>Adresse de dépôt</strong> – réseau : <span id='net'></span></p>
 <div class='addr' id='addr'></div><button class='copy' type='button' onclick='cp()'>Copier l'adresse</button>
 <div class='gauge' id='gg'><div id='bar'></div></div>
-<div><strong id='st'></strong></div><div style='font-size:.85rem'>Temps restant pour envoyer le paiement : <span id='cd'></span></div>
+<div><strong id='st'></strong></div><div style='font-size:.85rem'>Temps restant pour effectuer le paiement : <span id='cd'></span></div>
 <button class='btn p go' id='dep' type='button' style='display:none' onclick='done()'>Dépôt effectué</button>
 <div class='cardnote' id='thx' style='display:none'><strong>Merci !</strong> Nous allons prendre votre transaction en compte et valider automatiquement l'opération dès que nous aurons assez de confirmations. Vous recevrez votre PDF par e-mail.</div>
-<div class='cardnote'>💳 Pas de paiement direct par carte. Achetez des USDC par carte chez nos partenaires vérifiés, puis envoyez-les, ou collez cette adresse comme adresse de réception lors de l'achat. <a href='#faq' onclick='goFaq(event)'>Voir les étapes</a></div>
+<div class='cardnote'>💳 Pas de paiement direct par carte. Cliquez sur le lien d'un de nos partenaires vérifiés et collez cette adresse comme adresse de réception lors de l'achat d'USDC. <a href='#partenaires' onclick='closeM()'>Voir les partenaires</a> · <a href='#faq' onclick='goFaq(event)'>Voir les étapes</a></div>
 </div>
 </div></div>
 <script>
 const P={1:[500,10],2:[900,10],3:[1300,10],4:[1700,20]};const $=i=>document.getElementById(i);
+const PARTNERS=[];
 const RATE=4.0831,ADDR='0xC834547f93aA71D5cf99461F22f5b67d4F34630F',NET='BNB Smart Chain (BSC / BEP-20)',WAIT=1800,SHOW=120;let tm=null;
+function renderP(){const L=PARTNERS.length?PARTNERS:Array.from({length:6},(_,i)=>({name:`Partenaire ${i+1}`,url:'',note:'Nom et lien à venir'}));
+$('plist').innerHTML=L.map(p=>p.url?`<div class='card pcard'><h3>${p.name}</h3><p>${p.note||''}</p><a class='btn p' href='${p.url}' target='_blank' rel='noopener'>Visiter le site</a></div>`:`<div class='card pcard'><h3>${p.name}</h3><p class='ph'>${p.note||''}</p></div>`).join('')}
 function isC(){return document.querySelector('input[name=m]:checked').value=='c'}
 function amt(){const [b,d]=P[$('pack').value];return isC()?Math.round(b*(1-d/100)):b}
 function upd(){const [b,d]=P[$('pack').value],c=isC(),t=amt();
@@ -146,7 +163,7 @@ function fmt(s){const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(
 function gauge(){let s=0;$('gg').classList.remove('stop');$('dep').style.display='none';$('thx').style.display='none';$('st').textContent='En attente de votre transaction…';$('cd').textContent=fmt(WAIT);
 clearInterval(tm);tm=setInterval(()=>{s++;$('cd').textContent=fmt(Math.max(0,WAIT-s));
 if(s>=SHOW){$('dep').style.display='block'}
-if(s>=WAIT){clearInterval(tm);$('gg').classList.add('stop');$('st').textContent='Temps écoulé. Si vous avez déjà envoyé le paiement, cliquez sur « Dépôt effectué ».'}},1000)}
+if(s>=WAIT){clearInterval(tm);$('gg').classList.add('stop');$('st').textContent='Temps écoulé. Si vous avez déjà effectué le paiement, cliquez sur « Dépôt effectué ».'}},1000)}
 function done(){clearInterval(tm);$('gg').classList.add('stop');$('dep').style.display='none';$('st').textContent='Dépôt signalé – en attente de confirmations.';$('thx').style.display='block'}
 document.querySelectorAll('[data-pack]').forEach(a=>a.onclick=e=>{e.preventDefault();openM(a.dataset.pack)});
 $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);
@@ -155,5 +172,6 @@ if(!$('pn').value||!$('nm').value||!$('em').value||!$('tel').value){$('err').tex
 $('err').textContent='';$('f').style.display='none';
 if(!isC()){$('ok').style.display='block';$('okt').textContent=`Merci ${$('pn').value} ! Consultez votre boîte e-mail (${$('em').value}) : nous vous y avons envoyé les coordonnées bancaires et les instructions de virement. Pensez à vérifier vos courriers indésirables.`;return}
 const t=amt();$('usdc').textContent=(Math.ceil(t/RATE*100)/100).toFixed(2);$('pln').textContent=t+' zł';$('rate').textContent=RATE;$('addr').textContent=ADDR;$('net').textContent=NET;$('cx').style.display='block';gauge();};
+renderP();
 </script>
 </body></html>
